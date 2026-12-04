@@ -13,7 +13,6 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-bottom: 0;
 }
 
 header {
@@ -49,6 +48,7 @@ h1 {
   flex: 1;
   overflow-y: auto;
   padding: 8px;
+  padding-bottom: 110px;
   background: #121212;
 }
 
@@ -96,8 +96,9 @@ h1 {
   padding: 12px 8px 16px;
   background: #0d0d0d;
   border-top: 1px solid #333;
-  flex-shrink: 0;
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 1000;
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
@@ -130,7 +131,6 @@ h1 {
   cursor: not-allowed;
 }
 
-/* Leaflet dark theme tweaks */
 .leaflet-container {
   background: #1a1a1a !important;
   font-family: inherit;

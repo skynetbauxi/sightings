@@ -15,11 +15,11 @@ function initMap() {
   map = L.map('map', {
     zoomControl: false,
     attributionControl: true
-  }).setView([47.8, 13.0], 10); // Default to around Salzburg/Austria
+  }).setView([47.8, 13.0], 10);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '&copy; OpenStreetMap &copy; CARTO'
+    attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
   L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -43,7 +43,6 @@ function updateList(sightings) {
     return;
   }
 
-  // Sort newest first
   const sorted = [...sightings].sort((a, b) => b.timestamp - a.timestamp);
 
   listEl.innerHTML = sorted.map(s => `
@@ -65,7 +64,6 @@ function capitalize(str) {
 }
 
 function updateMap(sightings) {
-  // Remove old markers
   Object.values(markers).forEach(m => map.removeLayer(m));
   markers = {};
 
@@ -105,7 +103,6 @@ function reportSighting(type) {
       socket.emit('new-sighting', { type, lat: latitude, lng: longitude });
       statusEl.textContent = 'Sighting shared!';
       
-      // Show own position
       if (userMarker) map.removeLayer(userMarker);
       userMarker = L.marker([latitude, longitude], {
         icon: L.divIcon({
@@ -131,7 +128,6 @@ function reportSighting(type) {
   );
 }
 
-// Socket events
 socket.on('connect', () => {
   statusEl.textContent = 'Connected';
   statusEl.style.color = '#4caf50';
@@ -147,10 +143,8 @@ socket.on('sightings-update', (sightings) => {
   updateMap(sightings);
 });
 
-// Button handlers
 btnDriving.addEventListener('click', () => reportSighting('driving'));
 btnParked.addEventListener('click', () => reportSighting('parked'));
 btnPerson.addEventListener('click', () => reportSighting('person'));
 
-// Init
 initMap();
