@@ -14,11 +14,12 @@ let userMarker;
 function initMap() {
   map = L.map('map', {
     zoomControl: false,
-    attributionControl: false
+    attributionControl: true
   }).setView([47.8, 13.0], 10); // Default to around Salzburg/Austria
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
   }).addTo(map);
 
   L.control.zoom({ position: 'bottomright' }).addTo(map);
