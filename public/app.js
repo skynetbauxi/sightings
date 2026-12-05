@@ -28,8 +28,11 @@ function formatTime(ts) {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-function capitalize(str) {
-  return str.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+function typeLabel(type) {
+  if (type === 'driving') return 'Auto (fahrend)';
+  if (type === 'parked') return 'Auto (geparkt)';
+  if (type === 'person') return 'Personen';
+  return type;
 }
 
 function updateMap(sightings) {
@@ -52,7 +55,7 @@ function updateMap(sightings) {
     });
 
     const marker = L.marker([s.lat, s.lng], { icon }).addTo(map);
-    marker.bindPopup(`<b>${capitalize(s.type)}</b><br>${timeLabel}`);
+    marker.bindPopup(`<b>${typeLabel(s.type)}</b><br>${timeLabel}`);
     markers[s.id] = marker;
   });
 
@@ -65,18 +68,18 @@ function updateMap(sightings) {
 
 function reportSighting(type) {
   if (!navigator.geolocation) {
-    alert('Geolocation is not supported by your browser.');
+    alert('Standort wird nicht unterst\u00fctzt.');
     return;
   }
 
-  statusEl.textContent = 'Getting location...';
+  statusEl.textContent = 'Standort wird ermittelt...';
   [btnDriving, btnParked, btnPerson].forEach(b => b.disabled = true);
 
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       const { latitude, longitude } = pos.coords;
       socket.emit('new-sighting', { type, lat: latitude, lng: longitude });
-      statusEl.textContent = 'Sighting shared!';
+      statusEl.textContent = 'Meldung gesendet!';
       
       if (userMarker) map.removeLayer(userMarker);
       userMarker = L.marker([latitude, longitude], {
@@ -90,13 +93,13 @@ function reportSighting(type) {
       map.setView([latitude, longitude], 15);
 
       setTimeout(() => {
-        statusEl.textContent = 'Connected';
+        statusEl.textContent = 'Verbunden';
         [btnDriving, btnParked, btnPerson].forEach(b => b.disabled = false);
       }, 1500);
     },
     (err) => {
-      alert('Could not get your location. Please allow GPS access.');
-      statusEl.textContent = 'Location failed';
+      alert('Standort konnte nicht ermittelt werden. Bitte GPS erlauben.');
+      statusEl.textContent = 'Standortfehler';
       [btnDriving, btnParked, btnPerson].forEach(b => b.disabled = false);
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
@@ -104,12 +107,12 @@ function reportSighting(type) {
 }
 
 socket.on('connect', () => {
-  statusEl.textContent = 'Connected';
+  statusEl.textContent = 'Verbunden';
   statusEl.style.color = '#4caf50';
 });
 
 socket.on('disconnect', () => {
-  statusEl.textContent = 'Disconnected';
+  statusEl.textContent = 'Getrennt';
   statusEl.style.color = '#f44336';
 });
 
