@@ -17,7 +17,8 @@
 <body>
   <header>
     <h1>Ordnungsamt</h1>
-    <div class="status" id="status">Connecting...</div>
+    <div class="status" id="status">Verbinde...</div>
+    <button id="btn-install" class="install-btn" title="Home Screen Symbol">Home Screen Symbol</button>
   </header>
 
   <div class="buttons">
@@ -27,6 +28,13 @@
   </div>
 
   <div class="map-container" id="map"></div>
+
+  <div id="install-hint" class="install-hint hidden">
+    <div class="hint-box">
+      <p id="hint-text"></p>
+      <button id="hint-close">Schließen</button>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/socket.io/socket.io.js"></script>
